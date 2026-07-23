@@ -18,3 +18,6 @@ This project will be developed throughout the FlyRank Frontend AI Engineering In
 1. Clone the repository.
 2. Open the project in VS Code.
 3. Start developing the project.
+## Status
+
+Work in progress.
