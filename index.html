@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings Form</title>
+  <style>
+    /* Page-level styling for a clean, professional form presentation. */
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --error: #b91c1c;
+      --success: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #eef4ff, var(--bg));
+      color: var(--text);
+      padding: 24px;
+    }
+
+    .settings-card {
+      width: min(100%, 520px);
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.12);
+      padding: 28px;
+    }
+
+    .settings-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+    }
+
+    .settings-card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    label {
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    button {
+      font: inherit;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+    }
+
+    .error-message {
+      min-height: 1.2em;
+      color: var(--error);
+      font-size: 0.92rem;
+    }
+
+    .success-message {
+      color: var(--success);
+      font-weight: 700;
+      min-height: 1.3em;
+    }
+
+    .submit-btn {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 600px) {
+      .settings-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Main page container for the settings experience. -->
+  <main class="settings-card">
+    <h1>Account Settings</h1>
+    <p>Update your profile information and preferences below.</p>
+
+    <!-- Semantic form structure for accessibility and clear grouping. -->
+    <form id="settingsForm" novalidate>
+      <!-- Required display name field -->
+      <div class="field-group">
+        <label for="displayName">Display Name</label>
+        <input type="text" id="displayName" name="displayName" placeholder="Enter your display name" required />
+        <div class="error-message" id="displayNameError"></div>
+      </div>
+
+      <!-- Required email field with client-side format validation. -->
+      <div class="field-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        <div class="error-message" id="emailError"></div>
+      </div>
+
+      <!-- Password fields are optional unless one is used. -->
+      <div class="field-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter a new password" />
+        <div class="error-message" id="passwordError"></div>
+      </div>
+
+      <div class="field-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" />
+        <div class="error-message" id="confirmPasswordError"></div>
+      </div>
+
+      <!-- Theme selection for appearance preference. -->
+      <div class="field-group">
+        <label for="theme">Theme</label>
+        <select id="theme" name="theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="system">System</option>
+        </select>
+      </div>
+
+      <!-- Notification preference checkbox. -->
+      <div class="field-group">
+        <label for="notifications">Notifications</label>
+        <div class="checkbox-row">
+          <input type="checkbox" id="notifications" name="notifications" />
+          <label for="notifications">Enable notifications</label>
+        </div>
+      </div>
+
+      <!-- Submit action with a clear call to action. -->
+      <button type="submit" class="submit-btn">Save Settings</button>
+      <div class="success-message" id="successMessage" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script>
+    // JavaScript validation logic to keep the form user-friendly and dependable.
+    const form = document.getElementById('settingsForm');
+    const displayName = document.getElementById('displayName');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const successMessage = document.getElementById('successMessage');
+
+    function setError(elementId, message) {
+      const errorBox = document.getElementById(elementId);
+      errorBox.textContent = message;
+    }
+
+    function validateForm() {
+      let isValid = true;
+
+      // Reset previous messages before running validation.
+      setError('displayNameError', '');
+      setError('emailError', '');
+      setError('passwordError', '');
+      setError('confirmPasswordError', '');
+      successMessage.textContent = '';
+
+      if (!displayName.value.trim()) {
+        setError('displayNameError', 'Display Name is required.');
+        isValid = false;
+      }
+
+      if (!email.value.trim()) {
+        setError('emailError', 'Email is required.');
+        isValid = false;
+      } else {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email.value.trim())) {
+          setError('emailError', 'Enter a valid email address.');
+          isValid = false;
+        }
+      }
+
+      const passwordValue = password.value.trim();
+      const confirmPasswordValue = confirmPassword.value.trim();
+
+      if (passwordValue || confirmPasswordValue) {
+        if (!passwordValue) {
+          setError('passwordError', 'Password is required when confirming a password.');
+          isValid = false;
+        }
+
+        if (!confirmPasswordValue) {
+          setError('confirmPasswordError', 'Please confirm your password.');
+          isValid = false;
+        }
+
+        if (passwordValue && confirmPasswordValue && passwordValue !== confirmPasswordValue) {
+          setError('confirmPasswordError', 'Passwords do not match.');
+          isValid = false;
+        }
+      }
+
+      return isValid;
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      if (validateForm()) {
+        successMessage.textContent = 'Settings saved successfully.';
+      }
+    });
+  </script>
+</body>
+</html>
